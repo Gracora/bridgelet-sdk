@@ -39,7 +39,9 @@ delivery records.
 2. **Ledger Expiry Conversion**
    - `CreateAccountDto.expiresIn` (seconds) is not yet converted to
      `expiry_ledger` (u32 ledger sequence) required by the contract
-   - `expiresAt` Date is currently unused in `StellarService`
+   - `expiresAt` is DB-side only and is intentionally not passed to
+     `StellarService`; on-chain expiry uses `expiresIn`. See
+     [docs/expires-at-scope.md](docs/expires-at-scope.md).
    - Conversion formula: `current_ledger + (expiresIn / 5)`
 3. **Sweep Authorization Signature** (`src/modules/sweeps/providers/contract.provider.ts`)
    - **Current:** `generateAuthSignature()` produces a fake 64-byte stub signature
